@@ -7,7 +7,7 @@ name = "crxlauncher-threat-research"
 version = "0.1.0"
 description = "Threat intelligence, vulnerability dossier and forensic analysis for the CRXLauncher Chrome extension"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "PyYAML>=6.0.5",
@@ -70,6 +70,9 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+# Treat every warning as a failure: a warning in a test run is a defect to
+# fix at the source, not noise to scroll past.
+filterwarnings = ["error"]
 
 [tool.coverage.run]
 source = ["scripts"]
