@@ -87,6 +87,17 @@ docs/           indice documentazione e ADR
 poc/            artefatto proof-of-concept (postmessage_audit.html)
 ```
 
+## Documentazione
+
+- [Indice della documentazione](docs/README.md)
+- [Architettura](ARCHITECTURE.md)
+- [Specifica](SPEC.md)
+- [Roadmap](ROADMAP.md)
+- [FAQ](FAQ.md)
+- [Glossario](GLOSSARY.md)
+- [Risoluzione dei problemi](TROUBLESHOOTING.md)
+- [Osservabilità](OBSERVABILITY.md)
+
 ## Contribuzione
 
 Vedi [CONTRIBUTING.md](CONTRIBUTING.md). Per nuovi artefatti:

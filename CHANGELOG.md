@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- README: sezione Documentazione con i link ai documenti del repository.
+
 ## 2026-11-12
 
 ### Fixed
