@@ -1,14 +1,38 @@
 # CRXLauncher: Threat Intelligence, Vulnerability Dossier & Forensic Analysis
 
-![CI](https://github.com/LightYagami28/crxlauncher-threat-research/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/LightYagami28/crxlauncher-threat-research)
-![Stars](https://img.shields.io/github/stars/LightYagami28/crxlauncher-threat-research)
+![CI](https://github.com/LightYagamiDeveloper/crxlauncher-threat-research/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/github/license/LightYagamiDeveloper/crxlauncher-threat-research)
+![Stars](https://img.shields.io/github/stars/LightYagamiDeveloper/crxlauncher-threat-research)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
 
 Static threat-intelligence artifacts (IOCs, STIX bundles, Sigma rules, YARA
 rules) for the CRXLauncher Chrome extension research project, plus the tooling
 that validates their integrity.
+
+## Cos'è
+
+Dossier di ricerca sulla estensione Chrome CRXLauncher: indicatori di
+compromissione (IOC), bundle STIX 2.1, regole Sigma e YARA, più lo script
+`scripts/check_artifacts.py` che ne valida forma e coerenza senza eseguire gli
+artefatti. Il contesto metodologico è in [SPEC.md](SPEC.md), il rapporto in
+[RESEARCH_REPORT.md](RESEARCH_REPORT.md), le decisioni in
+[docs/adr/](docs/adr/README.md).
+
+## Stato
+
+Progetto di ricerca, versione `0.1.0` (`pyproject.toml`). Gli artefatti sono
+validati in CI a ogni push su `main` e a ogni pull request: lint e formattazione
+(ruff), tipi (mypy), YAML (yamllint), validazione artefatti, pytest con
+copertura, bandit e pip-audit (`.github/workflows/ci.yml`). Roadmap in
+[ROADMAP.md](ROADMAP.md), storico in [CHANGELOG.md](CHANGELOG.md).
+
+## Requisiti
+
+- Python 3.12 o superiore (`requires-python` in `pyproject.toml`; la CI usa 3.14).
+- Dipendenze runtime: `PyYAML>=6.0`, `yara-x>=1.25.0`.
+- Dipendenze di sviluppo: bandit, mypy, pip-audit, pytest, pytest-cov, ruff,
+  types-PyYAML (extra `dev` in `pyproject.toml`).
 
 ## Installazione
 
@@ -39,6 +63,30 @@ bandit -r scripts tests
 pip-audit -r requirements.txt
 ```
 
+## Test
+
+Comando usato dalla CI (dalla radice del repo, con le dipendenze di sviluppo
+installate):
+
+```bash
+python -m pytest tests --cov=scripts --cov-report=term-missing
+```
+
+La soglia di copertura è `fail_under = 80` (`[tool.coverage.report]` in
+`pyproject.toml`). Validazione degli artefatti: `python scripts/check_artifacts.py`
+(exit `0` se IOC, STIX, Sigma e YARA sono validi, `1` altrimenti).
+
+## Struttura
+
+```
+threat-intel/   IOC (iocs.json fonte di verità, iocs.csv) e bundle STIX 2.1
+rules/          regole Sigma (*.yml) e YARA (*.yar)
+scripts/        check_artifacts.py, validatore statico degli artefatti
+tests/          suite pytest del validatore
+docs/           indice documentazione e ADR
+poc/            artefatto proof-of-concept (postmessage_audit.html)
+```
+
 ## Contribuzione
 
 Vedi [CONTRIBUTING.md](CONTRIBUTING.md). Per nuovi artefatti:
@@ -52,3 +100,15 @@ Vedi [CONTRIBUTING.md](CONTRIBUTING.md). Per nuovi artefatti:
 ## Sicurezza
 
 Vedi [SECURITY.md](SECURITY.md).
+
+## Licenza
+
+MIT: vedi [LICENSE](LICENSE). Copyright (c) 2026 Security Research Team.
+
+## Crediti
+
+- Autore e manutentore: Light Yagami ([@LightYagami28](https://github.com/LightYagami28)),
+  ricerca, regole e manutenzione ([AUTHORS.md](AUTHORS.md)).
+- Strumenti e formati: YARA-X, PyYAML, yamllint, formato regole Sigma, STIX 2.1
+  (OASIS) — dettagli in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) e licenze in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
