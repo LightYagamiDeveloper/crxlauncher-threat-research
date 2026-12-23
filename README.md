@@ -3,7 +3,7 @@
 ![CI](https://github.com/LightYagamiDeveloper/crxlauncher-threat-research/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/github/license/LightYagamiDeveloper/crxlauncher-threat-research)
 ![Stars](https://img.shields.io/github/stars/LightYagamiDeveloper/crxlauncher-threat-research)
-![Python](https://img.shields.io/badge/python-3.12%2B-blue)
+![Python](https://img.shields.io/badge/python-3.12%2B-blue) ![Versione](https://img.shields.io/badge/Versione-0.1.0-blue)
 ![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
 
 Static threat-intelligence artifacts (IOCs, STIX bundles, Sigma rules, YARA
