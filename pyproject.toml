@@ -31,23 +31,23 @@ target-version = "py314"
 
 [tool.ruff.lint]
 select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings
-    "F",  # pyflakes
-    "I",  # isort
-    "N",  # pep8-naming
-    "D",  # pydocstyle
-    "UP",  # pyupgrade
-    "B",  # flake8-bugbear
-    "A",  # flake8-builtins
-    "C4",  # flake8-comprehensions
-    "SIM",  # flake8-simplify
-    "RET",  # flake8-return
-    "RUF",  # ruff-specific
+    "E",
+    "W",
+    "F",
+    "I",
+    "N",
+    "D",
+    "UP",
+    "B",
+    "A",
+    "C4",
+    "SIM",
+    "RET",
+    "RUF",
 ]
 ignore = [
-    "D203",  # conflicts with D211
-    "D213",  # conflicts with D212
+    "D203",
+    "D213",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -70,8 +70,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
-# Treat every warning as a failure: a warning in a test run is a defect to
-# fix at the source, not noise to scroll past.
+
 filterwarnings = ["error"]
 
 [tool.coverage.run]

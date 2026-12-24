@@ -97,10 +97,7 @@ class TestIocValidation:
                 verify(artifact_checker.is_valid_domain(candidate) is False)
             return time.perf_counter() - start
 
-        # 121 e 241 caratteri: entrambi entro il limite di 253, il secondo
-        # ha il doppio delle etichette. Un motore con backtracking crescerebbe
-        # molto piu che linearmente (o esploderebbe); qui il rapporto resta
-        # vicino a 2, con un tetto assoluto generoso contro errori di timing.
+
         small = elapsed(60)
         large = elapsed(120)
         verify(large < 1.0)

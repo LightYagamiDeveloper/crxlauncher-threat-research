@@ -29,9 +29,6 @@ logger = logging.getLogger(__name__)
 
 ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 
-# I domini sono validati con splitting e controlli lineari sulle singole
-# etichette: il vecchio motivo annidato ([a-z0-9-]{1,63}\.)+ poteva
-# innescare backtracking. Nessuna regex con quantificatori annidati.
 DOMAIN_LABEL_CHARS: Final[frozenset[str]] = frozenset("abcdefghijklmnopqrstuvwxyz0123456789-")
 DOMAIN_MAX_LENGTH: Final[int] = 253
 DOMAIN_LABEL_MAX_LENGTH: Final[int] = 63

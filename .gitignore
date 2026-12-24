@@ -7,14 +7,13 @@ dist/
 .venv/
 venv/
 
-# Segreti locali
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Tooling / cache
+Tooling / cache
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
@@ -23,13 +22,13 @@ venv/
 coverage.xml
 htmlcov/
 
-# OS
+OS
 .DS_Store
 Thumbs.db
 
-# Log
+Log
 *.log
 bot.log
 
-# Cache locale di sonar-scanner
+Cache locale di sonar-scanner
 .scannerwork/
