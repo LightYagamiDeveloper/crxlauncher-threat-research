@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:48:29.827Z",
+    "updatedAt": "2026-12-27T20:48:29.827Z",
+    "languages": [
+      "HTML",
+      "JSON",
+      "Markdown",
+      "Python",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.json",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    },
+    {
+      "toolId": "Ruff",
+      "localConfigurationFile": "pyproject.toml",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    },
+    {
+      "toolId": "PyLintPython3",
+      "localConfigurationFile": ".pylintrc",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": []
+}

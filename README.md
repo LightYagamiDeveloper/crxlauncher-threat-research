@@ -78,7 +78,7 @@ La soglia di copertura è `fail_under = 80` (`[tool.coverage.report]` in
 
 ## Struttura
 
-```
+```text
 threat-intel/   IOC (iocs.json fonte di verità, iocs.csv) e bundle STIX 2.1
 rules/          regole Sigma (*.yml) e YARA (*.yar)
 scripts/        check_artifacts.py, validatore statico degli artefatti
