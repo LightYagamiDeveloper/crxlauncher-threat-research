@@ -24,10 +24,11 @@ this repository.
 ## HTTPS
 
 This repository contains no active network URL using plain HTTP. The two
-`http://*/*` occurrences in `RESEARCH_REPORT.md` are Chrome extension **match
-patterns**: they document which requests the analyzed extension is allowed to
-observe, they are not requests made by this repository. Rewriting them as
-`https://` would alter the recorded evidence, so they are kept as-is.
+`http://*/*` occurrences in [RESEARCH_REPORT.md](RESEARCH_REPORT.md) are Chrome
+extension **match patterns**: they document which requests the analyzed
+extension is allowed to observe, they are not requests made by this repository.
+Rewriting them as `https://` would alter the recorded evidence, so they are
+kept as-is.
 
 ## Static analysis status (2026-11-21)
 

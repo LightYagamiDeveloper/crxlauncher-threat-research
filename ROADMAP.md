@@ -13,10 +13,11 @@ gli strumenti che ne controllano l'integrità.
 ## Fatto recente
 
 - 2026-11-21: rianalisi senza soppressioni completata. `ruff check .` e
-  `ruff format --check .` puliti, `mypy` pulito, `pytest tests --cov=scripts`
-  con 26 test e copertura 95%, `bandit -r scripts tests` con 0 issue,
-  `pip-audit -r requirements.txt` senza vulnerabilità, `yamllint` pulito e
-  `python scripts/check_artifacts.py` con exit 0.
+  `ruff format --check .` puliti, `mypy` pulito,
+  `pytest tests --cov=scripts` con 26 test e copertura 95%,
+  `bandit -r scripts tests` con 0 issue, `pip-audit -r requirements.txt`
+  senza vulnerabilità, `yamllint` pulito e `python scripts/check_artifacts.py`
+  con exit 0.
 - Corretti alias di tipo, sezione di configurazione coverage, stub PyYAML in
   CI e l'annuncio di tipo delle regole YARA compilate.
 
@@ -36,8 +37,8 @@ gli strumenti che ne controllano l'integrità.
    query SIEM.
 4. Ricontrollare l'estensione rispetto all'ultima versione del Web Store e
    aggiornare le regole solo con indicatori verificati.
-5. Allineare il testo del README alle prove del report (vedi «Open
-   decisions» in SPEC.md).
+5. Allineare il testo del README alle prove del report (vedi "Open
+   decisions" in SPEC.md).
 6. Registrare in README e CHANGELOG la risposta del fornitore alla
    segnalazione, quando arriva.
 7. Portare le regole YARA nello scanner di Sentinella.

@@ -32,8 +32,8 @@ def verify(condition: object, message: str = "condizione non soddisfatta") -> No
         pytest.fail(message)
 
 
-@pytest.fixture(scope="module")
-def iocs() -> tuple[dict[str, Any], list[dict[str, str]]]:
+@pytest.fixture(scope="module", name="iocs")
+def iocs_fixture() -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Carica la fonte di verità JSON e le righe CSV degli IOC."""
     return artifact_checker.load_iocs(artifact_checker.ROOT)
 
@@ -45,8 +45,8 @@ def stix_bundle() -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@pytest.fixture(scope="module")
-def scanner() -> yara_x.Scanner:
+@pytest.fixture(scope="module", name="scanner")
+def scanner_fixture() -> yara_x.Scanner:
     """Compila una volta la regola YARA del repository."""
     source = (artifact_checker.ROOT / "rules" / "crxlauncher.yar").read_text(encoding="utf-8")
     return yara_x.Scanner(artifact_checker.compile_yara(source))
@@ -61,7 +61,7 @@ class TestIocValidation:
         """Dominio, IP e ID estensione ben formati non producono errori."""
         data, _rows = iocs
         verify(artifact_checker.check_ioc_values(data) == [])
-        verify(artifact_checker.check_extension_id(data) == [])
+        verify(not artifact_checker.check_extension_id(data))
 
     @pytest.mark.parametrize(
         ("domain", "should_be_valid"),
@@ -203,7 +203,7 @@ class TestSigma:
 
     def test_valid_rule_has_no_errors(self, tmp_path: Path) -> None:
         """La regola Sigma completa supera la validazione."""
-        verify(self.check(SIGMA_OK, tmp_path) == [])
+        verify(not self.check(SIGMA_OK, tmp_path))
 
     def test_invalid_id_and_condition(self, tmp_path: Path) -> None:
         """UUID non valido e condizione senza selection vengono segnalati."""
@@ -230,7 +230,7 @@ class TestYara:
 
     def test_harmless_text_does_not_match(self, scanner: yara_x.Scanner) -> None:
         """L'output ordinario non deve attivare alcuna regola."""
-        verify(list(scanner.scan(b"console.log('hello world');").matching_rules) == [])
+        verify(not list(scanner.scan(b"console.log('hello world');").matching_rules))
 
     def test_synthetic_strings_match(self, scanner: yara_x.Scanner) -> None:
         """Le tre stringhe sintetiche attivano la regola dropper."""
@@ -245,7 +245,7 @@ class TestYara:
 
     def test_single_string_is_not_enough(self, scanner: yara_x.Scanner) -> None:
         """Una singola stringa sintetica non attiva la regola."""
-        verify(list(scanner.scan(b"__crxlauncher_window_communication").matching_rules) == [])
+        verify(not list(scanner.scan(b"__crxlauncher_window_communication").matching_rules))
 
 
 class TestMain:
